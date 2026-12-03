@@ -1,0 +1,15 @@
+/* Full-viewport canvas; the game draws its own interface so screenshots
+   show exactly what a player sees. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #10233a;
+}
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+}
