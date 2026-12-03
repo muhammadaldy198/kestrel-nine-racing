@@ -129,8 +129,8 @@ export function drawMenu(ctx, state, w, h) {
   text(ctx, '9 RACERS · 5 CIRCUITS · 3 LAPS · BRAKE-ZONE DRIFT + SLIPSTREAM + NITRO', w / 2, 128, 21, INK, 'center', 800);
   text(ctx, 'Brake at the amber chevrons. Drift to charge nitro. Tow in the slipstream. Beat eight rivals.', w / 2, 160, 17, '#cbd5e1', 'center', 600);
 
-  const cardW = Math.min(248, (w - 120) / 5), cardH = 252, gap = 16;
-  const totalW = cardW * 5 + gap * 4, x0 = (w - totalW) / 2, y0 = 196;
+  const cardW = Math.min(248, (w - 120) / 5), cardH = 292, gap = 16;
+  const totalW = cardW * 5 + gap * 4, x0 = (w - totalW) / 2, y0 = 188;
   CIRCUITS.forEach((circuit, i) => {
     const x = x0 + i * (cardW + gap);
     const selected = i === state.circuitIndex;
@@ -141,18 +141,18 @@ export function drawMenu(ctx, state, w, h) {
     const line = miniTracks[i].line;
     let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
     for (const s of line) { minX = Math.min(minX, s.x); maxX = Math.max(maxX, s.x); minY = Math.min(minY, s.y); maxY = Math.max(maxY, s.y); }
-    const scale = Math.min((cardW - 36) / (maxX - minX), 132 / (maxY - minY));
+    const scale = Math.min((cardW - 36) / (maxX - minX), 168 / (maxY - minY));
     const ox = x + cardW / 2 - (minX + maxX) / 2 * scale;
-    const oy = y0 + 84 - (minY + maxY) / 2 * scale;
+    const oy = y0 + 98 - (minY + maxY) / 2 * scale;
     ctx.beginPath();
     line.forEach((s, k) => { const px = ox + s.x * scale, py = oy + s.y * scale; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
     ctx.closePath();
     ctx.strokeStyle = circuit.theme.accent; ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.stroke();
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(ox + line[0].x * scale - 4, oy + line[0].y * scale - 4, 8, 8);
-    text(ctx, circuit.name, x + cardW / 2, y0 + 178, 19, INK, 'center', 900);
-    text(ctx, circuit.place, x + cardW / 2, y0 + 204, 14, '#cbd5e1', 'center', 600);
-    text(ctx, `${circuit.laps} laps · key ${i + 1}`, x + cardW / 2, y0 + 230, 14, ACCENT, 'center', 800);
+    text(ctx, circuit.name, x + cardW / 2, y0 + 214, 19, INK, 'center', 900);
+    text(ctx, circuit.place, x + cardW / 2, y0 + 240, 14, '#cbd5e1', 'center', 600);
+    text(ctx, `${circuit.laps} laps · key ${i + 1}`, x + cardW / 2, y0 + 266, 14, ACCENT, 'center', 800);
   });
 
   // Championship strip: points table for the nine racers.
