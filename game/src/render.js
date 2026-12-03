@@ -90,13 +90,17 @@ function drawScenery(ctx, scenery, theme, circuitId) {
       ctx.fillStyle = '#b9d2de';
       ctx.beginPath(); ctx.moveTo(0, -item.r * 1.25); ctx.lineTo(item.r, item.r * 0.7); ctx.lineTo(0, item.r * 0.7); ctx.closePath(); ctx.fill();
     } else {
-      // Layered canopy tree with offset shadow: cheap, readable depth.
+      // Clustered canopy: trunk, three overlapping crowns, offset shadow.
       ctx.fillStyle = 'rgba(0,0,0,0.28)';
       ctx.beginPath(); ctx.arc(9, 12, item.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#5b4028';
+      ctx.fillRect(-3, 0, 6, item.r * 0.8);
       ctx.fillStyle = theme.tree;
-      ctx.beginPath(); ctx.arc(0, 0, item.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      ctx.beginPath(); ctx.arc(-item.r * 0.32, -item.r * 0.36, item.r * 0.52, 0, Math.PI * 2); ctx.fill();
+      for (const [cx, cy, cr] of [[0, -item.r * 0.3, item.r * 0.78], [-item.r * 0.55, item.r * 0.18, item.r * 0.58], [item.r * 0.55, item.r * 0.18, item.r * 0.58]]) {
+        ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.beginPath(); ctx.arc(-item.r * 0.3, -item.r * 0.62, item.r * 0.4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -104,6 +108,12 @@ function drawScenery(ctx, scenery, theme, circuitId) {
 
 function drawRoad(ctx, track, theme) {
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // Sand causeway shoulder on the coast, snow bank at the summit.
+  if (track.circuit.id === 'kestrel-coast' || track.circuit.id === 'alpine-crown') {
+    pathCentreline(ctx, track, 0);
+    ctx.strokeStyle = track.circuit.id === 'kestrel-coast' ? '#e6cf9a' : '#ffffff';
+    ctx.lineWidth = track.width + 76; ctx.stroke();
+  }
   // Shoulder shadow, kerb base, asphalt, centre dashes, edge lines.
   pathCentreline(ctx, track, 0);
   ctx.strokeStyle = 'rgba(0,0,0,0.30)'; ctx.lineWidth = track.width + 34; ctx.stroke();
@@ -215,7 +225,7 @@ function drawSpeedStreaks(ctx, state, view) {
 // One top-down car per silhouette kind, big enough to tell apart at a glance.
 export function drawCar(ctx, car, time = 0) {
   const { color, trim, car: kind } = car.spec;
-  ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.angle);
+  ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.angle); ctx.scale(1.16, 1.16);
   ctx.fillStyle = 'rgba(0,0,0,0.38)';
   ctx.beginPath(); ctx.ellipse(7, 10, 46, 24, 0, 0, Math.PI * 2); ctx.fill();
   // Nitro flame.
